@@ -858,37 +858,224 @@ window.QUIZ_DATA = {
   "color": "#fee2e2",
   "questions": [
    {
-    "q": "Lambang negara Indonesia adalah ...",
+    "q": "Dasar negara Pancasila terdiri dari ... sila.",
     "options": [
-     "Harimau",
-     "Garuda Pancasila",
-     "Komodo",
-     "Merpati"
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "answer": 2,
+    "explain": "Pancasila terdiri dari 5 sila."
+   },
+   {
+    "q": "Gambar: ⛓️ Rantai emas pada burung Garuda melambangkan sila ke ...",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
     ],
     "answer": 1,
-    "explain": "Lambang negara Indonesia adalah Garuda Pancasila."
+    "explain": "Rantai melambangkan sila ke-2: Kemanusiaan yang adil dan beradab."
    },
    {
-    "q": "Sila pertama Pancasila berbunyi ...",
+    "q": "Rani dan teman-temannya bermain bersama tanpa membeda-bedakan suku. Sikap ini sesuai sila ...",
     "options": [
-     "Persatuan Indonesia",
-     "Keadilan sosial bagi seluruh rakyat Indonesia",
      "Ketuhanan Yang Maha Esa",
-     "Kemanusiaan yang adil dan beradab"
+     "Persatuan Indonesia",
+     "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan",
+     "Keadilan sosial bagi seluruh rakyat Indonesia"
     ],
-    "answer": 2,
-    "explain": "Sila pertama berbunyi Ketuhanan Yang Maha Esa."
+    "answer": 1,
+    "explain": "Menjaga kebersamaan dan tidak membedakan teman adalah pengamalan sila ke-3, Persatuan Indonesia."
    },
    {
-    "q": "Contoh sikap hidup rukun di sekolah adalah ...",
+    "q": "Gambar simbol: ⭐ 🌳 🐂 ⛓️. Simbol untuk sila Persatuan Indonesia adalah ...",
     "options": [
-     "Mengejek teman",
-     "Bertengkar",
-     "Mau bermain bersama",
-     "Tidak mau berbagi"
+     "Bintang",
+     "Pohon beringin",
+     "Kepala banteng",
+     "Rantai"
     ],
-    "answer": 2,
-    "explain": "Bermain bersama dengan baik merupakan contoh hidup rukun."
+    "answer": 1,
+    "explain": "Sila ke-3 dilambangkan pohon beringin."
+   },
+   {
+    "q": "Urutan lambang sila ke-2 sampai ke-4 yang benar adalah ...",
+    "options": [
+     "Rantai, pohon beringin, kepala banteng",
+     "Pohon beringin, rantai, kepala banteng",
+     "Kepala banteng, rantai, pohon beringin",
+     "Rantai, kepala banteng, pohon beringin"
+    ],
+    "answer": 0,
+    "explain": "Sila 2: rantai, sila 3: pohon beringin, sila 4: kepala banteng."
+   },
+   {
+    "q": "Di kelas, semua murid berunding memilih ketua kelas dan menerima hasil keputusan bersama. Kegiatan ini sesuai sila ke ...",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": 3,
+    "explain": "Musyawarah mufakat adalah pengamalan sila ke-4."
+   },
+   {
+    "q": "Gambar: 🐂 Kepala banteng melambangkan ...",
+    "options": [
+     "Kerakyatan dan musyawarah",
+     "Persatuan",
+     "Keadilan",
+     "Ketuhanan"
+    ],
+    "answer": 0,
+    "explain": "Kepala banteng melambangkan sila ke-4 yaitu kerakyatan dan musyawarah."
+   },
+   {
+    "q": "Di sekolah, murid beragama berbeda saling menghormati saat temannya beribadah. Ini penerapan sila ...",
+    "options": [
+     "Pertama",
+     "Kedua",
+     "Ketiga",
+     "Keempat"
+    ],
+    "answer": 0,
+    "explain": "Saling menghormati ibadah adalah pengamalan sila ke-1."
+   },
+   {
+    "q": "Warga kampung dan anak-anak bekerja bersama membersihkan lingkungan (kerja bakti). Sila yang diamalkan adalah sila ...",
+    "options": [
+     "Pertama",
+     "Ketiga",
+     "Kedua",
+     "Kelima"
+    ],
+    "answer": 1,
+    "explain": "Kerja bakti menunjukkan persatuan, yaitu sila ke-3."
+   },
+   {
+    "q": "Tata tertib di rumah harus ditaati oleh ...",
+    "options": [
+     "Hanya anak",
+     "Hanya ayah",
+     "Hanya ibu",
+     "Semua anggota keluarga"
+    ],
+    "answer": 3,
+    "explain": "Aturan di rumah berlaku untuk seluruh anggota keluarga."
+   },
+   {
+    "q": "Dino bangun pagi tepat waktu agar tidak terlambat ke sekolah. Kebiasaan itu dilakukan pada waktu ...",
+    "options": [
+     "Malam hari",
+     "Pagi hari",
+     "Siang hari",
+     "Sore hari"
+    ],
+    "answer": 1,
+    "explain": "Bangun pagi dilakukan pada pagi hari."
+   },
+   {
+    "q": "Gambar: 🧸 Anak merapikan mainan setelah bermain. Hal itu adalah aturan di rumah tentang ...",
+    "options": [
+     "Menjaga kerapian",
+     "Bermain sepuasnya",
+     "Berebut mainan",
+     "Menyimpan di jalan"
+    ],
+    "answer": 0,
+    "explain": "Merapikan mainan adalah aturan menjaga kerapian."
+   },
+   {
+    "q": "Tujuan utama dibuatnya aturan di keluarga adalah ...",
+    "options": [
+     "Agar anak takut",
+     "Agar keluarga tertib, aman, dan rukun",
+     "Agar anak sedih",
+     "Agar orang tua senang saja"
+    ],
+    "answer": 1,
+    "explain": "Aturan dibuat agar keluarga hidup tertib, aman, dan rukun."
+   },
+   {
+    "q": "Gambar: 🧒🧒🧒 Murid antre membeli makanan di kantin. Sikap itu termasuk perilaku ...",
+    "options": [
+     "Terpuji",
+     "Tercela",
+     "Egois",
+     "Boros"
+    ],
+    "answer": 0,
+    "explain": "Antre adalah sikap tertib dan terpuji."
+   },
+   {
+    "q": "Temanmu membuang sampah sembarangan di kelas. Tindakan bijak yang dilakukan adalah ...",
+    "options": [
+     "Mengejek temanmu",
+     "Menegur dengan sopan dan mengajak membuang ke tempat sampah",
+     "Ikut membuang sampah",
+     "Membiarkannya"
+    ],
+    "answer": 1,
+    "explain": "Menegur dengan sopan adalah tindakan bijak."
+   },
+   {
+    "q": "Arti semboyan Bhinneka Tunggal Ika adalah ...",
+    "options": [
+     "Berbeda-beda tetapi tetap satu",
+     "Bersatu kita teguh",
+     "Rajin pangkal pandai",
+     "Maju terus pantang mundur"
+    ],
+    "answer": 0,
+    "explain": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu."
+   },
+   {
+    "q": "Gambar: ⚽🎨 Dua anak berbeda hobi, satu suka sepak bola dan satu suka menggambar, bermain bersama dengan rukun. Sikap yang tampak adalah ...",
+    "options": [
+     "Toleransi",
+     "Pilih kasih",
+     "Iri",
+     "Menang sendiri"
+    ],
+    "answer": 0,
+    "explain": "Menerima dan menghargai perbedaan adalah toleransi."
+   },
+   {
+    "q": "Dika menyenggol teman, lalu berkata, “Maaf, aku tidak sengaja.” Perilaku Dika disebut ...",
+    "options": [
+     "Santun",
+     "Sombong",
+     "Malas",
+     "Curang"
+    ],
+    "answer": 0,
+    "explain": "Meminta maaf saat salah adalah perilaku santun."
+   },
+   {
+    "q": "Kampung yang asri dan rimbun menunjukkan lingkungan yang ...",
+    "options": [
+     "Sehat",
+     "Kotor",
+     "Bau",
+     "Sempit"
+    ],
+    "answer": 0,
+    "explain": "Lingkungan bersih, hijau, dan asri adalah lingkungan sehat."
+   },
+   {
+    "q": "Manfaat hidup rukun dan tolong-menolong adalah ...",
+    "options": [
+     "Pekerjaan terasa lebih ringan dan hidup damai",
+     "Pekerjaan terasa berat",
+     "Sering bertengkar",
+     "Tidak punya teman"
+    ],
+    "answer": 0,
+    "explain": "Rukun dan gotong royong membuat pekerjaan ringan dan hidup damai."
    }
   ]
  },
