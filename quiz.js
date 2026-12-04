@@ -10,6 +10,21 @@ let timerId = null;
 let isFinished = false;
 
 const $ = id => document.getElementById(id);
+function getQuizKey() {
+    return [
+        current.level,
+        current.studentClass,
+        current.subject
+    ].join('_');
+}
+
+function getAttemptCount() {
+    const attempts = JSON.parse(
+        localStorage.getItem('qc_attempts') || '{}'
+    );
+
+    return attempts[getQuizKey()] || 0;
+}
 
 // =====================================
 // CEK DATA QUIZ
@@ -405,6 +420,21 @@ function finish() {
     isFinished = true;
 
     clearInterval(timerId);
+    // Hitung pengerjaan kuis
+const attempts = JSON.parse(
+    localStorage.getItem('qc_attempts') || '{}'
+);
+
+const quizKey = getQuizKey();
+
+attempts[quizKey] = (attempts[quizKey] || 0) + 1;
+
+localStorage.setItem('qc_attempts', JSON.stringify(attempts));
+
+const attemptNumber = attempts[quizKey];
+
+// Kunci review terbuka setelah pengerjaan kedua
+const reviewUnlocked = attemptNumber >= 2;
 
     let correct = 0;
     let wrong = 0;
@@ -443,7 +473,8 @@ function finish() {
 
         answers,
         questions: bank,
-
+        attemptNumber,
+        reviewUnlocked,
         remainingTime: remaining,
 
         finishedAt: new Date().toISOString()
