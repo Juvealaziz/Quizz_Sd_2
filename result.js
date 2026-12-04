@@ -1,81 +1,42 @@
-<!doctype html>
-<html lang="id">
+const result = JSON.parse(
+    localStorage.getItem('qc_last') || 'null'
+);
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#6c63ff">
-    <title>Hasil Quiz - QuizCeria</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+const $ = id => document.getElementById(id);
 
-<body>
-    <main class="shell">
+if (!result) {
+    location.href = 'index.html';
+} else {
+    // Nama siswa
+    $('greeting').textContent =
+        `Hebat, ${result.name || 'Kamu'}!`;
 
-        <header class="top">
-            <div class="brand">
-                <span>✨</span>
-                <b>QuizCeria</b>
-            </div>
+    // Nilai dan statistik
+    $('score').textContent = result.score ?? 0;
+    $('correct').textContent = result.correct ?? 0;
+    $('wrong').textContent = result.wrong ?? 0;
+    $('total').textContent = result.total ?? 0;
 
-            <a class="history-link" href="history.html">
-                🏆 Riwayat
-            </a>
-        </header>
+    // Pesan hasil
+    const score = Number(result.score || 0);
 
-        <section class="result-panel">
+    if (score >= 90) {
+        $('resultMessage').textContent =
+            'Luar biasa! Pertahankan prestasimu!';
+    } else if (score >= 75) {
+        $('resultMessage').textContent =
+            'Bagus! Terus tingkatkan kemampuanmu!';
+    } else {
+        $('resultMessage').textContent =
+            'Jangan menyerah. Yuk, belajar lagi dan coba kembali!';
+    }
 
-            <div class="trophy">🏆</div>
+    // Tampilkan tombol review jika sudah selesai mengerjakan
+    const reviewBtn = $('reviewBtn');
 
-            <p class="hero-kicker">Quiz selesai!</p>
-
-            <h1 id="greeting">Hebat!</h1>
-
-            <div class="score-circle">
-                <strong id="score">0</strong>
-                <span>Nilai</span>
-            </div>
-
-            <p id="resultMessage"></p>
-
-            <div class="result-stats">
-                <div>
-                    <b id="correct">0</b>
-                    <span>Benar</span>
-                </div>
-
-                <div>
-                    <b id="wrong">0</b>
-                    <span>Salah</span>
-                </div>
-
-                <div>
-                    <b id="total">0</b>
-                    <span>Jumlah soal</span>
-                </div>
-            </div>
-
-            <div id="review" class="review"></div>
-
-            <div class="result-actions">
-                <a class="primary as-button" href="index.html">
-                    Main lagi 🎮
-                </a>
-
-                <a class="secondary as-button" href="history.html">
-                    Lihat riwayat
-                </a>
-
-                <a id="reviewBtn" class="secondary as-button"
-                   href="review.html" hidden>
-                    📖 Review Jawaban
-                </a>
-            </div>
-
-        </section>
-    </main>
-
-    <script src="result.js"></script>
-</body>
-
-</html>
+    if (result.reviewUnlocked === true) {
+        reviewBtn.hidden = false;
+    } else {
+        reviewBtn.hidden = true;
+    }
+}
