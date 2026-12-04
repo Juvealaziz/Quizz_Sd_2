@@ -15,17 +15,15 @@ const classOptions = {
     SMP: ['7', '8', '9']
 };
 
-// Pilihan kelas berdasarkan jenjang
+// Saat jenjang dipilih
 levelEl.addEventListener('change', function () {
 
     const level = this.value;
 
-    // Reset kelas dan mapel
     classEl.innerHTML = '<option value="">Pilih kelas</option>';
     classEl.disabled = !level;
 
     selected = '';
-
     subjectsEl.innerHTML = '';
 
     if (!level) {
@@ -36,7 +34,7 @@ levelEl.addEventListener('change', function () {
         return;
     }
 
-    // Tampilkan kelas
+    // Tampilkan pilihan kelas
     classOptions[level].forEach(kelas => {
         const option = document.createElement('option');
 
@@ -46,12 +44,37 @@ levelEl.addEventListener('change', function () {
         classEl.appendChild(option);
     });
 
-    // Ambil data pelajaran sesuai jenjang
-    const levelBank = bank[level] || {};
+    subjectsEl.innerHTML =
+        '<p class="hint">Silakan pilih kelas terlebih dahulu.</p>';
+
+    validate();
+});
+
+// Saat kelas dipilih
+classEl.addEventListener('change', loadSubjects);
+
+function loadSubjects() {
+
+    selected = '';
+    subjectsEl.innerHTML = '';
+
+    const level = levelEl.value;
+    const studentClass = classEl.value;
+
+    if (!level || !studentClass) {
+        subjectsEl.innerHTML =
+            '<p class="hint">Pilih jenjang dan kelas terlebih dahulu.</p>';
+
+        validate();
+        return;
+    }
+
+    // Ambil mapel berdasarkan jenjang dan kelas
+    const levelBank = bank[level]?.[studentClass] || {};
 
     if (!Object.keys(levelBank).length) {
         subjectsEl.innerHTML =
-            '<p class="hint">Belum ada mata pelajaran untuk jenjang ini.</p>';
+            '<p class="hint">Belum ada mata pelajaran untuk kelas ini.</p>';
 
         validate();
         return;
@@ -90,7 +113,7 @@ levelEl.addEventListener('change', function () {
     });
 
     validate();
-});
+}
 
 // Validasi
 function validate() {
@@ -109,7 +132,6 @@ function validate() {
 
 // Event input
 nameEl.addEventListener('input', validate);
-classEl.addEventListener('change', validate);
 
 // Mulai quiz
 startBtn.onclick = () => {
@@ -119,13 +141,9 @@ startBtn.onclick = () => {
     localStorage.setItem('qc_current', JSON.stringify({
 
         name: nameEl.value.trim(),
-
         level: levelEl.value,
-
         studentClass: classEl.value,
-
         subject: selected,
-
         startedAt: new Date().toISOString()
 
     }));
@@ -136,11 +154,7 @@ startBtn.onclick = () => {
 // Kondisi awal
 classEl.disabled = true;
 
-if (levelEl.value) {
-    levelEl.dispatchEvent(new Event('change'));
-} else {
-    subjectsEl.innerHTML =
-        '<p class="hint">Pilih jenjang pendidikan terlebih dahulu.</p>';
-}
+subjectsEl.innerHTML =
+    '<p class="hint">Pilih jenjang pendidikan terlebih dahulu.</p>';
 
 validate();
