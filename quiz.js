@@ -453,7 +453,7 @@ function finish() {
     finishedAt: new Date().toISOString()
 };
 
-    localStorage.setItem('qc_last', JSON.stringify(record));
+localStorage.setItem('qc_last', JSON.stringify(record));
 
     const history = JSON.parse(
         localStorage.getItem('qc_history') || '[]'
