@@ -1,87 +1,143 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#6c63ff">
+
     <title>Kerjakan Quiz - QuizCeria</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <main class="shell">
+<main class="shell">
+<style>
+    /* GAMBAR SOAL */
+.question-image {
+    width: 100%;
+    margin: 20px auto;
+    text-align: center;
+}
 
-        <header class="top">
+.question-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 12px;
+}
 
-            <a class="back-link" href="index.html">
-                ← Keluar
-            </a>
+/* INFORMASI JENJANG DAN KELAS */
+.quiz-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
 
-            <div class="brand compact">
-                <span>✨</span>
-                <b>QuizCeria</b>
-            </div>
+.level-badge,
+.class-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
 
-            <div class="timer" id="timer">
-                ⏱ 05:00
-            </div>
+.level-badge {
+    background: #ede9fe;
+    color: #6c63ff;
+}
 
-        </header>
+.class-badge {
+    background: #dbeafe;
+    color: #2563eb;
+}
+</style>
+    <!-- HEADER -->
+    <header class="top">
+        <a href="index.html" class="back-link">
+            ← Keluar
+        </a>
 
-        <section class="quiz-panel">
+        <div class="brand compact">
+            <span>✨</span>
+            <b>QuizCeria</b>
+        </div>
 
-            <!-- INFORMASI JENJANG DAN KELAS -->
-            <div class="quiz-info">
-                <span id="levelName" class="level-badge">
-                    Memuat jenjang...
-                </span>
+        <div class="timer" id="timer">
+            ⏱ 90:00
+        </div>
+    </header>
 
-                <span id="className" class="class-badge">
-                    Memuat kelas...
-                </span>
-            </div>
 
-            <!-- INFORMASI MAPEL -->
-            <div class="quiz-meta">
-                <span id="subjectName"></span>
-                <span id="questionCount"></span>
-            </div>
+    <!-- QUIZ PANEL -->
+    <section class="quiz-panel">
 
-            <!-- PROGRESS -->
-            <div class="progress">
-                <span id="progressBar"></span>
-            </div>
+        <!-- INFORMASI JENJANG DAN KELAS -->
+        <div class="quiz-info">
+            <span id="levelName" class="level-badge">
+                Memuat jenjang...
+            </span>
 
-            <!-- SOAL -->
-            <h1 id="questionText">
-                Memuat soal...
-            </h1>
+            <span id="className" class="class-badge">
+                Memuat kelas...
+            </span>
+        </div>
 
-            <!-- PILIHAN JAWABAN -->
-            <div id="options" class="options"></div>
 
-            <!-- NAVIGASI -->
-            <div class="quiz-bottom">
+        <!-- INFORMASI MAPEL DAN NOMOR SOAL -->
+        <div class="quiz-meta">
+            <span id="subjectName"></span>
+            <span id="questionCount"></span>
+        </div>
 
-                <span id="feedback" class="feedback">
-                    Pilih jawabanmu.
-                </span>
 
-                <button id="nextBtn" class="primary" disabled>
-                    Berikutnya →
-                </button>
+        <!-- PROGRESS BAR -->
+        <div class="progress">
+            <span id="progressBar"></span>
+        </div>
 
-            </div>
 
-        </section>
+        <!-- PERTANYAAN -->
+        <h1 id="questionText">
+            Memuat soal...
+        </h1>
 
-    </main>
 
-    <script src="questions.js"></script>
-    <script src="quiz.js"></script>
+        <!-- GAMBAR SOAL -->
+        <div id="questionImage" class="question-image"></div>
+
+
+        <!-- PILIHAN JAWABAN -->
+        <div id="options" class="options"></div>
+
+
+        <!-- FEEDBACK DAN TOMBOL -->
+        <div class="quiz-bottom">
+            <span id="feedback" class="feedback">
+                Pilih jawabanmu.
+            </span>
+
+            <button id="nextBtn" class="primary" disabled>
+                Berikutnya →
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
 
 </body>
 </html>
+
