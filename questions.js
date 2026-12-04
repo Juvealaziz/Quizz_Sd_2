@@ -1310,5 +1310,14 @@ window.QUIZ_DATA = {
  }
         }
     },
-    SMP: {}
+    SMP: {"9": {
+            "informatika": {
+                name: "Informatika",
+                emoji: "💻",
+                color: "#dbeafe",
+                questions: [
+                    // Soal Informatika kelas 9
+                ]
+            }
+        }}
 };
