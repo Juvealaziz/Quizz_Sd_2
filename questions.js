@@ -1310,7 +1310,8 @@ window.QUIZ_DATA = {
  }
         }
     },
-    SMP: {"9": {
+   SMP: {
+    "9": {
       "informatika": {
         name: "Informatika",
         emoji: "💻",
@@ -1660,5 +1661,5 @@ window.QUIZ_DATA = {
         ]
       }
     }
-        }}
+  }
 };
