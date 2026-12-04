@@ -6,32 +6,31 @@ let index = 0;
 let selected = null;
 let answers = [];
 let remaining = 300;
-let timerId;
+let timerId = null;
+let isFinished = false;
 
 const $ = id => document.getElementById(id);
+
+// =====================================
+// CEK DATA QUIZ
+// =====================================
 
 if (!current) {
     location.href = 'index.html';
 } else {
-
     const data = window.QUIZ_DATA || {};
 
-    // Ambil soal berdasarkan jenjang, kelas, dan mata pelajaran
     const subjectData =
         data[current.level]?.[String(current.studentClass)]?.[current.subject];
 
     if (!subjectData || !subjectData.questions?.length) {
-
         $('questionText').textContent =
             'Data soal tidak ditemukan. Silakan kembali ke beranda.';
-
     } else {
-
         bank = subjectData.questions;
 
         $('subjectName').textContent = subjectData.name;
 
-        // Tampilkan informasi siswa jika elemennya tersedia
         if ($('levelName')) {
             $('levelName').textContent = current.level;
         }
@@ -40,22 +39,40 @@ if (!current) {
             $('className').textContent = `Kelas ${current.studentClass}`;
         }
 
-        render();
+        // SMP kelas 9 menggunakan 90 menit.
+        // SD tetap menggunakan 5 menit seperti sebelumnya.
+        remaining =
+            current.level === 'SMP' &&
+            String(current.studentClass) === '9' &&
+            current.subject === 'informatika'
+                ? 5400
+                : 300;
 
+        answers = new Array(bank.length).fill(null);
+
+        render();
         updateTimer();
 
         timerId = setInterval(tick, 1000);
     }
 }
 
-// Timer
+// =====================================
+// TIMER
+// =====================================
+
 function updateTimer() {
+    if (!$('timer')) return;
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
 
     $('timer').textContent =
-        `⏱ ${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
+        `⏱ ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
 function tick() {
+    if (isFinished) return;
 
     remaining--;
 
@@ -67,16 +84,28 @@ function tick() {
     }
 }
 
-// Tampilkan soal
-function render() {
+// =====================================
+// TIPE SOAL
+// =====================================
 
-    selected = null;
+function getType(question) {
+    return question.type || 'pg';
+}
+
+// =====================================
+// TAMPILKAN SOAL
+// =====================================
+
+function render() {
+    const question = bank[index];
+    const type = getType(question);
+
+    selected = answers[index];
 
     $('nextBtn').disabled = true;
+    $('feedback').textContent = 'Pilih atau isi jawabanmu.';
 
-    $('feedback').textContent = 'Pilih jawabanmu.';
-
-    $('questionText').textContent = bank[index].q;
+    $('questionText').textContent = question.q;
 
     $('questionCount').textContent =
         `Soal ${index + 1} dari ${bank.length}`;
@@ -89,48 +118,232 @@ function render() {
             ? 'Lihat hasil 🎉'
             : 'Berikutnya →';
 
-    $('options').innerHTML = '';
+    // =================================
+    // TAMPILKAN GAMBAR
+    // =================================
 
-    bank[index].options.forEach((opt, i) => {
+    const imageContainer = $('questionImage');
 
+    if (imageContainer) {
+        imageContainer.innerHTML = '';
+
+        if (question.image) {
+            const img = document.createElement('img');
+
+            img.src = question.image;
+            img.alt = 'Ilustrasi soal';
+
+            imageContainer.appendChild(img);
+        }
+    }
+
+    // =================================
+    // TAMPILKAN PILIHAN / JAWABAN
+    // =================================
+
+    const optionsContainer = $('options');
+
+    optionsContainer.innerHTML = '';
+
+    if (type === 'essay') {
+        renderEssay(question);
+    } else if (type === 'pgk') {
+        renderMultipleChoice(question);
+    } else {
+        renderSingleChoice(question);
+    }
+
+    updateNextButton();
+}
+
+// =====================================
+// PILIHAN GANDA (PG)
+// =====================================
+
+function renderSingleChoice(question) {
+    const optionsContainer = $('options');
+
+    if (!Array.isArray(question.options)) return;
+
+    question.options.forEach((option, i) => {
         const button = document.createElement('button');
 
+        button.type = 'button';
         button.className = 'option';
 
         button.innerHTML = `
-            <span class="letter">${'ABCD'[i]}</span>
-            ${opt}
+            <span class="letter">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]}</span>
+            <span>${option}</span>
         `;
 
-        button.onclick = () => choose(i, button);
+        if (selected === i) {
+            button.classList.add('chosen');
+        }
 
-        $('options').appendChild(button);
+        button.onclick = () => {
+            selected = i;
+            answers[index] = i;
+
+            document.querySelectorAll('.option').forEach(item => {
+                item.classList.remove('chosen');
+            });
+
+            button.classList.add('chosen');
+
+            $('feedback').textContent =
+                'Jawaban dipilih. Tekan Berikutnya.';
+
+            updateNextButton();
+        };
+
+        optionsContainer.appendChild(button);
     });
 }
 
-// Pilih jawaban
-function choose(i, element) {
+// =====================================
+// PILIHAN GANDA KOMPLEKS (PGK)
+// =====================================
 
-    selected = i;
+function renderMultipleChoice(question) {
+    const optionsContainer = $('options');
 
-    document.querySelectorAll('.option').forEach(button => {
-        button.classList.remove('chosen');
+    if (!Array.isArray(question.options)) return;
+
+    if (!Array.isArray(selected)) {
+        selected = [];
+    }
+
+    question.options.forEach((option, i) => {
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'option';
+
+        button.innerHTML = `
+            <span class="letter">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]}</span>
+            <span>${option}</span>
+        `;
+
+        if (selected.includes(i)) {
+            button.classList.add('chosen');
+        }
+
+        button.onclick = () => {
+            if (selected.includes(i)) {
+                selected = selected.filter(item => item !== i);
+                button.classList.remove('chosen');
+            } else {
+                selected.push(i);
+                button.classList.add('chosen');
+            }
+
+            selected.sort((a, b) => a - b);
+
+            answers[index] = [...selected];
+
+            $('feedback').textContent =
+                selected.length > 0
+                    ? `${selected.length} jawaban dipilih.`
+                    : 'Pilih minimal satu jawaban.';
+
+            updateNextButton();
+        };
+
+        optionsContainer.appendChild(button);
     });
 
-    element.classList.add('chosen');
+    const note = document.createElement('p');
 
-    $('nextBtn').disabled = false;
+    note.className = 'feedback';
+    note.textContent = 'Pilih semua jawaban yang benar.';
 
-    $('feedback').textContent =
-        'Jawaban dipilih. Tekan Berikutnya.';
+    optionsContainer.appendChild(note);
 }
 
-// Tombol berikutnya
+// =====================================
+// SOAL URAIAN
+// =====================================
+
+function renderEssay(question) {
+    const optionsContainer = $('options');
+
+    const textarea = document.createElement('textarea');
+
+    textarea.id = 'essayAnswer';
+    textarea.placeholder = 'Tuliskan jawabanmu di sini...';
+    textarea.rows = 6;
+
+    textarea.style.width = '100%';
+    textarea.style.padding = '14px';
+    textarea.style.border = '1px solid #ddd';
+    textarea.style.borderRadius = '12px';
+    textarea.style.fontSize = '15px';
+    textarea.style.resize = 'vertical';
+    textarea.style.boxSizing = 'border-box';
+
+    textarea.value =
+        typeof selected === 'string' ? selected : '';
+
+    textarea.addEventListener('input', () => {
+        selected = textarea.value.trim();
+        answers[index] = selected;
+
+        $('feedback').textContent =
+            selected
+                ? 'Jawaban uraian tersimpan.'
+                : 'Tuliskan jawabanmu terlebih dahulu.';
+
+        updateNextButton();
+    });
+
+    optionsContainer.appendChild(textarea);
+}
+
+// =====================================
+// AKTIFKAN / NONAKTIFKAN TOMBOL
+// =====================================
+
+function updateNextButton() {
+    const type = getType(bank[index]);
+
+    let valid = false;
+
+    if (type === 'essay') {
+        valid =
+            typeof selected === 'string' &&
+            selected.trim().length > 0;
+    } else if (type === 'pgk') {
+        valid =
+            Array.isArray(selected) &&
+            selected.length > 0;
+    } else {
+        valid = selected !== null && selected !== undefined;
+    }
+
+    $('nextBtn').disabled = !valid;
+}
+
+// =====================================
+// TOMBOL BERIKUTNYA
+// =====================================
+
 $('nextBtn').onclick = () => {
+    if (isFinished) return;
 
-    if (selected === null) return;
+    updateNextButton();
 
-    answers[index] = selected;
+    if ($('nextBtn').disabled) return;
+
+    const question = bank[index];
+    const type = getType(question);
+
+    if (type === 'essay') {
+        answers[index] = selected.trim();
+    } else if (type === 'pgk') {
+        answers[index] = [...selected];
+    } else {
+        answers[index] = selected;
+    }
 
     index++;
 
@@ -141,33 +354,84 @@ $('nextBtn').onclick = () => {
     }
 };
 
-// Selesaikan quiz
+// =====================================
+// PERIKSA JAWABAN
+// =====================================
+
+function checkAnswer(question, userAnswer) {
+    const type = getType(question);
+
+    if (type === 'essay') {
+        return null;
+    }
+
+    if (type === 'pgk') {
+        if (!Array.isArray(userAnswer) ||
+            !Array.isArray(question.answer)) {
+            return false;
+        }
+
+        const user = [...userAnswer].sort((a, b) => a - b);
+        const correct = [...question.answer].sort((a, b) => a - b);
+
+        return JSON.stringify(user) === JSON.stringify(correct);
+    }
+
+    return userAnswer === question.answer;
+}
+
+// =====================================
+// SELESAIKAN QUIZ
+// =====================================
+
 function finish() {
+    if (isFinished) return;
+
+    isFinished = true;
 
     clearInterval(timerId);
 
-    const correct = answers.reduce((total, answer, i) => {
-        return total + (answer === bank[i].answer ? 1 : 0);
-    }, 0);
+    let correct = 0;
+    let wrong = 0;
+    let pending = 0;
+
+    bank.forEach((question, i) => {
+        const result = checkAnswer(question, answers[i]);
+
+        if (result === true) {
+            correct++;
+        } else if (result === false) {
+            wrong++;
+        } else {
+            // Soal uraian perlu diperiksa manual.
+            pending++;
+        }
+    });
+
+    // Nilai otomatis hanya menghitung PG dan PGK.
+    const autoGraded = bank.length - pending;
+
+    const score = autoGraded > 0
+        ? Math.round((correct / autoGraded) * 100)
+        : 0;
 
     const record = {
-
         ...current,
 
-        score: Math.round((correct / bank.length) * 100),
-
+        score,
         correct,
-
-        wrong: bank.length - correct,
+        wrong,
+        pending,
 
         total: bank.length,
+        autoGraded,
 
         answers,
-
         questions: bank,
 
-        finishedAt: new Date().toISOString()
+        remainingTime: remaining,
 
+        finishedAt: new Date().toISOString()
     };
 
     localStorage.setItem('qc_last', JSON.stringify(record));
