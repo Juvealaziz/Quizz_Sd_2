@@ -1,5 +1,7 @@
 window.QUIZ_DATA = {
- "matematika": {
+   SD: {
+        "2": {
+            "matematika": {
   "name": "Matematika",
   "emoji": "🔢",
   "color": "#dbeafe",
@@ -1306,4 +1308,7 @@ window.QUIZ_DATA = {
    }
   ]
  }
+        }
+    },
+    SMP: {}
 };
