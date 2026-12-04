@@ -89,9 +89,24 @@ function tick() {
 // =====================================
 
 function getType(question) {
-    return question.type || 'pg';
-}
+    const type = (question.type || '').toLowerCase();
 
+    if (['essay', 'uraian', 'esai'].includes(type)) {
+        return 'essay';
+    }
+
+    if (['pgk', 'multiple', 'multiple_choice'].includes(type)) {
+        return 'pgk';
+    }
+
+    // Jika tidak memiliki pilihan jawaban,
+    // anggap sebagai soal uraian.
+    if (!Array.isArray(question.options)) {
+        return 'essay';
+    }
+
+    return 'pg';
+}
 // =====================================
 // TAMPILKAN SOAL
 // =====================================
