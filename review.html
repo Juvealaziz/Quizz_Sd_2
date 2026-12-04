@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#6c63ff">
+    <title>Review Jawaban - QuizCeria</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .review-page {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .review-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .review-header h1 {
+            color: #302b55;
+            margin-bottom: 8px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 18px rgba(40, 30, 90, .06);
+        }
+
+        .review-number {
+            color: #6c63ff;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .review-question {
+            font-size: 17px;
+            font-weight: 600;
+            color: #302b55;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .review-option {
+            padding: 12px 14px;
+            margin: 8px 0;
+            border-radius: 10px;
+            background: #f6f5fc;
+            color: #39354f;
+        }
+
+        .review-option.correct-answer {
+            background: #e7f8ed;
+            border: 1px solid #8bd6a2;
+            color: #18733a;
+        }
+
+        .review-option.student-wrong {
+            background: #fff0f0;
+            border: 1px solid #f0aaaa;
+            color: #b52c2c;
+        }
+
+        .review-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .status-correct {
+            background: #e7f8ed;
+            color: #18733a;
+        }
+
+        .status-wrong {
+            background: #fff0f0;
+            color: #b52c2c;
+        }
+
+        .status-pending {
+            background: #fff5dc;
+            color: #946200;
+        }
+
+        .review-answer {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #f6f5fc;
+            line-height: 1.6;
+        }
+
+        .review-answer p {
+            margin: 5px 0;
+        }
+
+        .review-image {
+            display: block;
+            max-width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            margin: 12px auto;
+            border-radius: 12px;
+        }
+
+        .review-actions {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .review-actions a {
+            display: inline-block;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .empty-review {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="shell">
+
+        <header class="top">
+            <div class="brand">
+                <span>✨</span>
+                <b>QuizCeria</b>
+            </div>
+
+            <a class="history-link" href="history.html">
+                🏆 Riwayat
+            </a>
+        </header>
+
+        <section class="review-page">
+
+            <div class="review-header">
+                <h1>📖 Review Jawaban</h1>
+                <p id="reviewInfo">
+                    Pelajari kembali jawabanmu!
+                </p>
+            </div>
+
+            <div id="reviewContainer"></div>
+
+            <div class="review-actions">
+                <a class="primary as-button" href="index.html">
+                    Main Lagi 🎮
+                </a>
+
+                <a class="secondary as-button" href="result.html">
+                    Kembali ke Hasil
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="review.js"></script>
+</body>
+
+</html>
